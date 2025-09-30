@@ -1,0 +1,13 @@
+import { MongoClient } from "mongodb";
+
+const uri = process.env.MONGO_URL || "mongodb://localhost:27017";
+const client = new MongoClient(uri, {});
+
+let cachedDb = null;
+
+export async function connectToDatabase() {
+  if (cachedDb) return cachedDb;
+  await client.connect();
+  cachedDb = client.db(process.env.DB_NAME || "questoes_farmaceuticas");
+  return cachedDb;
+}
